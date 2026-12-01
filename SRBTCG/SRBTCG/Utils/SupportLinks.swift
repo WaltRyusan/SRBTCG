@@ -24,12 +24,8 @@ enum SupportLinks {
     /// 自前の規約は作らず、Appleの標準ライセンス契約を適用する
     static let terms = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 
-    /// App Store のページ
-    ///
-    /// ⚠️ `id0000000000` は仮の値。App Store Connect にアプリを登録すると
-    ///    Apple ID（数字）が発行されるので、提出前に差し替える。
-    ///    登録するまでこの数字は分からない。
-    static let appStore = "https://apps.apple.com/jp/app/id0000000000"
+    /// App Store のページ（数字は App Store Connect の Apple ID）
+    static let appStore = "https://apps.apple.com/jp/app/id6841630650"
 
     /// 人に薦めるときに送る文面
     ///

@@ -147,7 +147,7 @@ AdMob のぶんがあるので上記3種を申告する。
 | 項目 | 状態 |
 |------|------|
 | 本番広告ID | ⚠️ テストIDのまま。AdMob 管理画面から取得して差し替える |
-| `appStoreURL` | ⚠️ `id0000000000` のまま。アプリ登録後に発行される数字へ |
+| `appStoreURL` | ✅ `id6841630650` に差し替え済み（2026-12-02） |
 | スクリーンショット | 既存6枚。提出は3〜5枚に絞る |
 | マイクの使用説明 | `NSMicrophoneUsageDescription` と `NSSpeechRecognitionUsageDescription` の文面を確認する |
 
