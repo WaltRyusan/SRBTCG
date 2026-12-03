@@ -54,24 +54,8 @@ struct SettingsView: View {
                     .opacity(0.3)
 
                 List {
-                    // 購入
+                    // 購入（v1 は広告非表示のみ。STT+Export は v2 で共有機能と一緒に出す）
                     Section {
-                        Button {
-                            showPurchaseView = true
-                        } label: {
-                            MenuRow(
-                                icon: "mic.badge.plus",
-                                title: "STT+Export",
-                                color: AppColors.primary,
-                                subtitle: "声で記録して書き出す",
-                                isChecked: isPurchased([
-                                    PurchaseManager.productSttExport,
-                                    PurchaseManager.productPremiumBundle
-                                ])
-                            )
-                        }
-                        .buttonStyle(.plain)
-
                         Button {
                             showPurchaseView = true
                         } label: {

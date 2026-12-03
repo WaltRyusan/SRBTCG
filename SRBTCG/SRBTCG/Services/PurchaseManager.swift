@@ -75,11 +75,9 @@ class PurchaseManager: ObservableObject {
     /// 商品情報を読み込む
     func loadProducts() async {
         do {
-            let productIds = [
-                Self.productSttExport,
-                Self.productAdFree,
-                Self.productPremiumBundle
-            ]
+            // v1 で売るのは広告非表示だけ。
+            // STT+Export とバンドルは v2 で共有機能と一緒に出す（App Store Connect には登録済み）
+            let productIds = [Self.productAdFree]
             
             products = try await Product.products(for: productIds)
             print("Loaded \(products.count) products")

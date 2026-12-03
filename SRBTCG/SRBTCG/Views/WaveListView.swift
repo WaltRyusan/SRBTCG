@@ -104,7 +104,6 @@ struct WaveListView: View {
         case wavePlaybackConfirm(Int)
         case noText
         case stopConfirm
-        case purchaseRequired
         case permissionDenied
         case recordingFailed
         case importError(String)
@@ -117,7 +116,6 @@ struct WaveListView: View {
             case .wavePlaybackConfirm(let wave): return "wavePlayback-\(wave)"
             case .noText: return "noText"
             case .stopConfirm: return "stopConfirm"
-            case .purchaseRequired: return "purchaseRequired"
             case .permissionDenied: return "permissionDenied"
             case .recordingFailed: return "recordingFailed"
             case .importError: return "importError"
@@ -132,7 +130,6 @@ struct WaveListView: View {
             case .wavePlaybackConfirm(let wave): return "Wave \(wave) から再生"
             case .noText: return "テキストなし"
             case .stopConfirm: return "録音を中止しますか？"
-            case .purchaseRequired: return "録音機能の購入が必要です"
             case .permissionDenied: return "マイクを使用できません"
             case .recordingFailed: return "録音を開始できません"
             case .importError: return "インポートエラー"
@@ -156,8 +153,6 @@ struct WaveListView: View {
                 return "再生するテキストがありません。"
             case .stopConfirm:
                 return "ここまでに録音した内容だけが記録されます。中止した時点より後のWaveは記録されません。"
-            case .purchaseRequired:
-                return "音声を文字にして記録する機能は有料です。設定画面から購入できます。"
             case .permissionDenied:
                 return "録音するにはマイクと音声認識の許可が必要です。設定アプリから許可してください。"
             case .recordingFailed:
@@ -205,7 +200,7 @@ struct WaveListView: View {
         case .stopConfirm:
             Button("続ける", role: .cancel) { }
             Button("中止する", role: .destructive) { stopRecording(reason: .cancelled) }
-        case .noText, .purchaseRequired, .permissionDenied, .recordingFailed, .importError:
+        case .noText, .permissionDenied, .recordingFailed, .importError:
             Button("OK", role: .cancel) { }
         }
     }
@@ -417,22 +412,15 @@ struct WaveListView: View {
         }
     }
 
-    /// 録音前の課金チェックと許可取得
+    /// 録音前の許可取得（録音は v1 から無料。有料にするのは v2 の共有機能）
     ///
     /// マイクの許可は audioEngine.start() まで要求されないため、
     /// カウントダウン前に取っておかないとOSダイアログが割り込んで
     /// 開始タイミングがずれる。
     private func prepareRecording() async -> Bool {
-        // 購入状態の問い合わせも待ち時間があるので、先にインジケータを出す
+        // 許可の問い合わせにも待ち時間があるので、先にインジケータを出す
         isPreparingRecording = true
         defer { isPreparingRecording = false }
-
-        // 未購入のまま無言でreturnしていたため、押しても何も起きなかった
-        let hasPurchased = await purchaseManager.hasSttExport()
-        guard hasPurchased else {
-            dialog = .purchaseRequired
-            return false
-        }
 
         let granted = await sttManager.requestPermissions()
 
