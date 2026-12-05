@@ -9,10 +9,13 @@
 
 	<!-- トラッキングに使用するドメイン -->
 	<!-- ATT で拒否された場合、ここに挙げたドメインへの接続は OS が遮断する。
-	     広告関連ドメインは GoogleMobileAds 側の PrivacyInfo.xcprivacy が
-	     宣言済みのため、ここでは重複させない。 -->
+	     NSPrivacyTracking が true のときドメインが空だとアップロード後に
+	     ITMS-91064 で無効にされる（2026-12-05）。AdMob の広告ドメインを書く。 -->
 	<key>NSPrivacyTrackingDomains</key>
-	<array/>
+	<array>
+		<string>googleads.g.doubleclick.net</string>
+		<string>googleadservices.com</string>
+	</array>
 
 	<!-- 収集するデータの種類 -->
 	<!-- 収集はすべて Google AdMob SDK 経由であり、アプリ独自の収集・送信はない。
