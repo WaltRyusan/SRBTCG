@@ -33,7 +33,7 @@ class PurchaseManager: ObservableObject {
     #endif
 
     static let productSttExport = "stt_export"         // ¥160
-    static let productAdFree = "ad_free"               // ¥320
+    static let productAdFree = "ad_free"               // ¥300
     static let productPremiumBundle = "premium_bundle" // ¥400
     
     // --- 状態管理 ---
