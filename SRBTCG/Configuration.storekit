@@ -25,7 +25,7 @@
       "localizations": [
         {
           "description": "バナー広告と全画面広告をすべて非表示にします。買い切りです。",
-          "displayName": "広告除去",
+          "displayName": "すべての広告表示を除去",
           "locale": "ja_JP"
         }
       ],
@@ -39,8 +39,8 @@
       "internalID": "S3A2B3C4",
       "localizations": [
         {
-          "description": "記録の書き出しと広告除去をまとめたセットです。買い切りです。",
-          "displayName": "まとめてお得セット",
+          "description": "記録の書き出しと「すべての広告表示を除去」をまとめたセットです。買い切りです。",
+          "displayName": "プレミアムバンドル",
           "locale": "ja_JP"
         }
       ],

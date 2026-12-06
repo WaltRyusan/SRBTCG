@@ -331,7 +331,7 @@ class AppStrings: ObservableObject {
             "playbackTitle": "再生",
             "purchaseTitle": "アプリ内購入",
             "purchaseSTTExport": "STT+Export機能",
-            "purchaseAdFree": "広告非表示",
+            "purchaseAdFree": "すべての広告表示を除去",
             "purchasePremiumBundle": "プレミアムバンドル",
             "purchaseRestore": "購入を復元",
             "purchaseSuccess": "購入が完了しました",
