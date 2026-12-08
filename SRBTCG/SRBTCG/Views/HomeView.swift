@@ -15,6 +15,9 @@ struct HomeView: View {
     @StateObject private var launchManager = AppLaunchManager.shared
     /// 「広告を消す」から購入画面へ送るため
     @State private var showSettings = false
+    /// 広告の告知で「広告解除する」が押されたか。告知が閉じ終わってからインフォ画面を開くために覚えておく
+    /// （閉じる途中に次の画面を出すと、iOS が表示を取りこぼす）
+    @State private var opensInfoAfterAdWarning = false
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -42,10 +45,18 @@ struct HomeView: View {
                 launchManager.handleReviewAnswer(answer)
             }
         }
-        .sheet(isPresented: $launchManager.showAdWarning) {
-            AdWarningSheet {
-                showSettings = true
-            }
+        .sheet(isPresented: $launchManager.showAdWarning, onDismiss: {
+            guard opensInfoAfterAdWarning else { return }
+            opensInfoAfterAdWarning = false
+            showSettings = true
+        }) {
+            AdWarningSheet(
+                onContinue: { launchManager.showAdWarning = false },
+                onRemoveAds: {
+                    opensInfoAfterAdWarning = true
+                    launchManager.showAdWarning = false
+                }
+            )
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()

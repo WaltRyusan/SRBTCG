@@ -85,63 +85,95 @@ struct ReviewPromptSheet: View {
     }
 }
 
-/// 広告が始まることを事前に知らせるシート
+/// 広告が始まることを事前に知らせる画面（起動3回目、レビュー依頼のあとに1回だけ）
 ///
 /// 何の予告もなく広告が出ると「急に広告だらけになった」と受け取られる。
 /// 先に一度伝えておくことで、その反応を減らす。
+/// 7本とも同じ構成・文言にそろえている（2026-12-09 ユーザー判断。イカブキの形が元）。
+/// 色だけ各アプリのアクセント色と背景を使う。
 struct AdWarningSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    let onPurchase: () -> Void
+    /// 「無料で続ける」。告知を閉じる
+    let onContinue: () -> Void
+    /// 「広告解除する」。告知を閉じたあと、インフォ画面を開く（呼び出し側で行う）
+    let onRemoveAds: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "megaphone.fill")
-                .font(.system(size: 30))
-                .foregroundColor(AppColors.golden)
-                .padding(.top, 28)
+        // 横向きや小さい画面でも収まるよう、入りきらないときはスクロールする
+        GeometryReader { geo in
+            ScrollView {
+                VStack(spacing: 24) {
+                    Spacer()
 
-            Text("ここから広告が表示されます")
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundColor(AppColors.textPrimary)
+                    // アイコン
+                    ZStack {
+                        Circle()
+                            .fill(AppColors.golden.opacity(0.15))
+                            .frame(width: 100, height: 100)
+                        Image(systemName: "info.circle.fill")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 50)
+                            .foregroundStyle(AppColors.golden)
+                    }
 
-            Text("画面下にバナーが出るほか、起動時に1日1回ほど全画面広告が表示されます。\n"
-                 + "広告収入で開発を続けています。")
-                .font(.system(size: 13))
-                .foregroundColor(AppColors.textSecondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 24)
+                    // タイトル
+                    Text("お試し期間が終了しました")
+                        .font(.title2.bold())
+                        .foregroundStyle(AppColors.textPrimary)
 
-            VStack(spacing: 8) {
-                Button {
-                    dismiss()
-                } label: {
-                    Text("無料で続ける")
-                        .font(.system(size: 15, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 46)
-                        .background(AppColors.surface, in: RoundedRectangle(cornerRadius: 10))
-                        .foregroundColor(AppColors.textPrimary)
+                    // 説明文
+                    VStack(spacing: 16) {
+                        Text("このアプリは無料でお楽しみいただけます🐟")
+                            .font(.headline)
+                            .foregroundStyle(AppColors.textPrimary)
+
+                        Text("次回起動時から1日1回\n起動時に広告が表示されます。\n広告収入で開発を続けているので、\n何卒ご協力のほどお願いいたします🙇‍♂️")
+                            .font(.body)
+                            .foregroundStyle(AppColors.textSecondary)
+                            .multilineTextAlignment(.center)
+                            .lineSpacing(4)
+
+                        // AdMob の決まりで、アプリ起動広告は最大5秒で閉じるボタンが出る（2026-12-09 確認）
+                        Text("広告は5秒ほどで閉じられます")
+                            .font(.caption)
+                            .foregroundStyle(AppColors.textSecondary)
+                    }
+
+                    Spacer()
+
+                    // ボタン
+                    VStack(spacing: 10) {
+                        Button(action: onContinue) {
+                            Text("無料で続ける")
+                                .font(.headline.bold())
+                                .foregroundStyle(AppColors.textPrimary)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 50)
+                                .background(Color.gray.opacity(0.25))
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                        }
+
+                        Button(action: onRemoveAds) {
+                            Text("広告解除する")
+                                .font(.headline.bold())
+                                .foregroundStyle(Color.black)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 50)
+                                .background(AppColors.golden)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .frame(maxWidth: 500)
+
+                    Spacer()
                 }
-
-                Button {
-                    dismiss()
-                    onPurchase()
-                } label: {
-                    Text("広告を消す")
-                        .font(.system(size: 15, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 46)
-                        .background(AppColors.buttonPrimary, in: RoundedRectangle(cornerRadius: 10))
-                        .foregroundColor(AppColors.buttonText)
-                }
+                .padding(24)
+                .frame(maxWidth: .infinity, minHeight: geo.size.height)
             }
-            .buttonStyle(.plain)
-            .padding(.horizontal, 20)
-            .padding(.bottom, 24)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(AppColors.background)
-        .presentationDetents([.height(340)])
+        .background(AppColors.background.ignoresSafeArea())
+        .presentationDetents([.large])
     }
 }
 
