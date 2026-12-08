@@ -220,7 +220,9 @@ class AdManager: NSObject, ObservableObject {
         // 期限切れの広告は出さずに読み直す
         guard isAppOpenAdAvailable, let ad = appOpenAd,
               let root = Self.topViewController() else {
-            if appOpenAd != nil, !isAppOpenAdAvailable {
+            // 読み込みに失敗して広告が無いときも、ここで読み直す。
+            // 以前は期限切れのときだけ読み直していたため、一度失敗すると次に起動し直すまで出なかった
+            if !isAppOpenAdAvailable {
                 appOpenAd = nil
                 appOpenAdLoadTime = nil
                 loadAppOpenAd()
@@ -319,13 +321,27 @@ class AdManager: NSObject, ObservableObject {
     /// 復帰時に全画面広告を出す（1日1回まで）
     ///
     /// 起動時と回数を共有する。何度開いても広告は1日1回で済む。
-    /// 読み込み済みでなければ出さない。
+    /// 手元の広告が期限切れ（読み込みから4時間）や読み込み失敗で使えないときは、
+    /// その場で読み込み、起動時と同じ時間だけ待って出す。
+    /// 以前は読み直しを始めるだけでその回は出さなかったため、アプリを開いたまま
+    /// 時間がたつと、キルして起動し直すまで全画面広告が出なかった（2026-12-09 修正）。
     ///
     /// 記録は実際に表示できたときだけ行う。
     /// 出せなかった回まで記録すると、その日の1回を出さないまま使い切ってしまう。
     @MainActor
     func onAppResume() async {
-        guard AppLaunchManager.shared.shouldShowInterstitial else { return }
+        guard AppLaunchManager.shared.shouldShowInterstitial, await shouldShowAds(), !isShowingAppOpenAd else { return }
+        if !isAppOpenAdAvailable {
+            appOpenAd = nil
+            appOpenAdLoadTime = nil
+            loadAppOpenAd()
+            let deadline = Date().addingTimeInterval(Self.launchAdWaitLimit)
+            while !isAppOpenAdAvailable && Date() < deadline {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+            }
+        }
+        // 待っている間にまたバックグラウンドへ行ったときは出さない
+        guard UIApplication.shared.applicationState == .active else { return }
         if await presentAppOpenAd() {
             AppLaunchManager.shared.recordInterstitialShown()
         }
