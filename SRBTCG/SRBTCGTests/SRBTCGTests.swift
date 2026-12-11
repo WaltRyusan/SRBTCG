@@ -125,9 +125,9 @@ final class SRBTCGTests: XCTestCase {
     }
     
     func testProductIdentifiers() {
-        XCTAssertEqual(PurchaseManager.productSttExport, "stt_export")
+        XCTAssertEqual(PurchaseManager.productSttExport, "com.ryusan.SRBTCG.sttexport")
         XCTAssertEqual(PurchaseManager.productAdFree, "com.ryusan.SRBTCG.removeads")
-        XCTAssertEqual(PurchaseManager.productPremiumBundle, "premium_bundle")
+        XCTAssertEqual(PurchaseManager.productPremiumBundle, "com.ryusan.SRBTCG.bundle")
     }
     
     // MARK: - AdManager Tests

@@ -66,9 +66,9 @@ golden: #FFB800      // 金イクラゴールド
 ### 課金商品設定
 ```swift
 // 商品ID
-stt_export: "STT+Export機能" // ¥160
+com.ryusan.SRBTCG.sttexport: "STT+Export機能" // ¥160（旧 stt_export は削除済み）
 com.ryusan.SRBTCG.removeads: "すべての広告表示を除去" // ¥300（v1 はこれだけ販売。STT+Export とバンドルは v2。2026-12-12 に ad_free から作り直した。ad_free は削除済みで再利用できない）
-premium_bundle: "プレミアムバンドル" // ¥400
+com.ryusan.SRBTCG.bundle: "プレミアムバンドル" // ¥400（旧 premium_bundle は削除済み）
 ```
 
 ### プロジェクト固有のビルドコマンド

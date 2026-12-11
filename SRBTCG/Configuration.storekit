@@ -14,8 +14,8 @@
           "locale": "ja_JP"
         }
       ],
-      "productID": "stt_export",
-      "referenceName": "記録の書き出し",
+      "productID": "com.ryusan.SRBTCG.sttexport",
+      "referenceName": "STT+Export機能",
       "type": "NonConsumable"
     },
     {
@@ -44,8 +44,8 @@
           "locale": "ja_JP"
         }
       ],
-      "productID": "premium_bundle",
-      "referenceName": "まとめてお得セット",
+      "productID": "com.ryusan.SRBTCG.bundle",
+      "referenceName": "プレミアムバンドル",
       "type": "NonConsumable"
     }
   ],

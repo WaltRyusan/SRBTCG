@@ -53,7 +53,7 @@
 
 2. **In-App Purchase設定**
    ```
-   商品ID: stt_export
+   商品ID: com.ryusan.SRBTCG.sttexport（旧 stt_export は削除済み）
    名前: STT+Export機能
    価格: Tier 1 (¥160)
    
@@ -61,7 +61,7 @@
    名前: すべての広告表示を除去
    価格: ¥300
    
-   商品ID: premium_bundle
+   商品ID: com.ryusan.SRBTCG.bundle（旧 premium_bundle は削除済み）
    名前: プレミアムバンドル
    価格: Tier 3 (¥400)
    ```
