@@ -126,7 +126,7 @@ final class SRBTCGTests: XCTestCase {
     
     func testProductIdentifiers() {
         XCTAssertEqual(PurchaseManager.productSttExport, "stt_export")
-        XCTAssertEqual(PurchaseManager.productAdFree, "ad_free")
+        XCTAssertEqual(PurchaseManager.productAdFree, "com.ryusan.SRBTCG.removeads")
         XCTAssertEqual(PurchaseManager.productPremiumBundle, "premium_bundle")
     }
     

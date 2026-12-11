@@ -57,9 +57,9 @@
    名前: STT+Export機能
    価格: Tier 1 (¥160)
    
-   商品ID: ad_free
-   名前: 広告非表示
-   価格: Tier 2 (¥320)
+   商品ID: com.ryusan.SRBTCG.removeads（旧 ad_free は削除済み）
+   名前: すべての広告表示を除去
+   価格: ¥300
    
    商品ID: premium_bundle
    名前: プレミアムバンドル

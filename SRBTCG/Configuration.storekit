@@ -29,8 +29,8 @@
           "locale": "ja_JP"
         }
       ],
-      "productID": "ad_free",
-      "referenceName": "広告除去",
+      "productID": "com.ryusan.SRBTCG.removeads",
+      "referenceName": "すべての広告表示を除去",
       "type": "NonConsumable"
     },
     {

@@ -33,7 +33,8 @@ class PurchaseManager: ObservableObject {
     #endif
 
     static let productSttExport = "stt_export"         // ¥160
-    static let productAdFree = "ad_free"               // ¥300
+    // 2026-12-12 に ad_free から作り直した（ほかのアプリと同じ com.ryusan.<アプリ>.removeads の形に揃えるため）
+    static let productAdFree = "com.ryusan.SRBTCG.removeads" // ¥300
     static let productPremiumBundle = "premium_bundle" // ¥400
     
     // --- 状態管理 ---

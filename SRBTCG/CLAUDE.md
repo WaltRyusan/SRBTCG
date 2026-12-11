@@ -67,7 +67,7 @@ golden: #FFB800      // 金イクラゴールド
 ```swift
 // 商品ID
 stt_export: "STT+Export機能" // ¥160
-ad_free: "広告非表示"        // ¥300（v1 はこれだけ販売。STT+Export とバンドルは v2）
+com.ryusan.SRBTCG.removeads: "すべての広告表示を除去" // ¥300（v1 はこれだけ販売。STT+Export とバンドルは v2。2026-12-12 に ad_free から作り直した。ad_free は削除済みで再利用できない）
 premium_bundle: "プレミアムバンドル" // ¥400
 ```
 
