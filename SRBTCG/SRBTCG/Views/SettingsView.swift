@@ -183,11 +183,18 @@ struct SettingsView: View {
                     }
 
                     // バージョン。画面下に固定すると最後の行と重なるので、一覧の末尾に置いてスクロールで見せる
-                    Text("v\(appVersion)")
-                        .font(.system(size: 15))
-                        .foregroundColor(AppColors.textSecondary)
-                        .frame(maxWidth: .infinity)
-                        .listRowBackground(Color.clear)
+                    // その下に非公式アプリである旨の注記を出す（文言が長い言語でも折り返して崩れないようにする）
+                    VStack(spacing: 8) {
+                        Text("v\(appVersion)")
+                            .font(.system(size: 15))
+                        Text(appStrings.unofficialNotice)
+                            .font(.system(size: 12))
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .foregroundColor(AppColors.textSecondary)
+                    .frame(maxWidth: .infinity)
+                    .listRowBackground(Color.clear)
                 }
                 .scrollContentBackground(.hidden)
             }

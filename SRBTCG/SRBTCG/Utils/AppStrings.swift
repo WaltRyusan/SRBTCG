@@ -205,6 +205,8 @@ class AppStrings: ObservableObject {
     var settings: String { return get("settings") }
     var languageSetting: String { return get("languageSetting") }
     var aboutApp: String { return get("aboutApp") }
+    /// 設定画面のフッターに出す、非公式アプリである旨の注記
+    var unofficialNotice: String { return get("unofficialNotice") }
     
     // --- Stop confirmation ---
     var stopPlaybackTitle: String { return get("stopPlaybackTitle") }
@@ -304,6 +306,7 @@ class AppStrings: ObservableObject {
             "settings": "設定",
             "languageSetting": "言語設定",
             "aboutApp": "アプリについて",
+            "unofficialNotice": "※当アプリは非公式アプリであり、任天堂株式会社とは一切関係ありません。",
             "stopPlaybackTitle": "再生停止",
             "stopPlaybackMessage": "再生を停止しますか？\n停止すると最初からやり直しになります。",
             "stopPlayback": "停止する",
@@ -382,6 +385,7 @@ class AppStrings: ObservableObject {
             "settings": "Settings",
             "languageSetting": "Language",
             "aboutApp": "About",
+            "unofficialNotice": "※This is an unofficial app and is not affiliated with Nintendo Co., Ltd. in any way.",
             "stopPlaybackTitle": "Stop Playback",
             "stopPlaybackMessage": "Stop playback?\nYou'll need to start over.",
             "stopPlayback": "Stop",
@@ -460,6 +464,7 @@ class AppStrings: ObservableObject {
             "settings": "설정",
             "languageSetting": "언어",
             "aboutApp": "정보",
+            "unofficialNotice": "※본 앱은 비공식 앱이며, 닌텐도 주식회사와는 일절 관계가 없습니다.",
             "stopPlaybackTitle": "재생 중지",
             "stopPlaybackMessage": "재생을 중지하시겠습니까?\n처음부터 다시 시작해야 합니다.",
             "stopPlayback": "중지",
@@ -538,6 +543,7 @@ class AppStrings: ObservableObject {
             "settings": "设置",
             "languageSetting": "语言",
             "aboutApp": "关于",
+            "unofficialNotice": "※本应用为非官方应用，与任天堂株式会社无任何关系。",
             "stopPlaybackTitle": "停止播放",
             "stopPlaybackMessage": "停止播放？\n需要从头开始。",
             "stopPlayback": "停止",
