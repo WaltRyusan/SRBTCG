@@ -62,11 +62,12 @@ struct SettingsView: View {
                                 isChecked: isPurchased([
                                     PurchaseManager.productAdFree,
                                     PurchaseManager.productPremiumBundle
-                                ]),
-                                rowBackground: Color.yellow.opacity(0.1)
+                                ])
                             )
                         }
                         .buttonStyle(.plain)
+                        // 購入の行だけ黄色の背景にする。行の背景は Button の外側に付けないと効かない
+                        .listRowBackground(Color.yellow.opacity(0.1))
 
                         Button(action: restorePurchases) {
                             MenuRow(
