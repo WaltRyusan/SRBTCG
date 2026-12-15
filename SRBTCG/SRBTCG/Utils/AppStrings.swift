@@ -255,6 +255,32 @@ class AppStrings: ObservableObject {
     var purchaseAlreadyOwned: String { return get("purchaseAlreadyOwned") }
     var purchaseRestoreSuccess: String { return get("purchaseRestoreSuccess") }
     var purchaseRestoreNotFound: String { return get("purchaseRestoreNotFound") }
+
+    // --- PurchaseView（購入画面） ---
+    var purchaseAdsHeader: String { return get("purchaseAdsHeader") }
+    var purchaseBannerAdTitle: String { return get("purchaseBannerAdTitle") }
+    var purchaseBannerAdDetail: String { return get("purchaseBannerAdDetail") }
+    var purchaseFullscreenAdTitle: String { return get("purchaseFullscreenAdTitle") }
+    var purchaseFullscreenAdDetail: String { return get("purchaseFullscreenAdDetail") }
+    var purchaseAdsNote: String { return get("purchaseAdsNote") }
+    var purchaseFeatureBanner: String { return get("purchaseFeatureBanner") }
+    var purchaseFeatureFullscreen: String { return get("purchaseFeatureFullscreen") }
+    var purchaseFeatureOneTime: String { return get("purchaseFeatureOneTime") }
+    var purchaseLoading: String { return get("purchaseLoading") }
+    var purchaseButton: String { return get("purchaseButton") }
+    var purchasePurchased: String { return get("purchasePurchased") }
+    var purchaseNotes: String { return get("purchaseNotes") }
+
+    // --- AboutView（アプリについて） ---
+    func aboutVersion(_ version: String) -> String {
+        get("aboutVersion").replacingOccurrences(of: "{version}", with: version)
+    }
+    var aboutWhatTitle: String { return get("aboutWhatTitle") }
+    var aboutWhatBody: String { return get("aboutWhatBody") }
+    var aboutFeaturesTitle: String { return get("aboutFeaturesTitle") }
+    var aboutFeaturesBody: String { return get("aboutFeaturesBody") }
+    var aboutTechTitle: String { return get("aboutTechTitle") }
+    var aboutTechBody: String { return get("aboutTechBody") }
     
     // MARK: - Private Methods
     
@@ -307,6 +333,26 @@ class AppStrings: ObservableObject {
             "languageSetting": "言語設定",
             "aboutApp": "アプリについて",
             "unofficialNotice": "※当アプリは非公式アプリであり、任天堂株式会社とは一切関係ありません。",
+            "purchaseAdsHeader": "現在表示される広告",
+            "purchaseBannerAdTitle": "バナー広告",
+            "purchaseBannerAdDetail": "各タブの画面の下部に表示されます",
+            "purchaseFullscreenAdTitle": "全画面広告",
+            "purchaseFullscreenAdDetail": "アプリの起動時またはアプリに戻ったときに、1日1回まで表示されます（インストール後3回目の起動までは表示されません）",
+            "purchaseAdsNote": "購入すると、これらの広告がすべて表示されなくなります。音声での記録・読み上げなどの機能は購入の有無にかかわらずすべてお使いいただけます。",
+            "purchaseFeatureBanner": "バナー広告を非表示",
+            "purchaseFeatureFullscreen": "全画面広告を非表示",
+            "purchaseFeatureOneTime": "買い切り・追加課金なし",
+            "purchaseLoading": "読み込み中",
+            "purchaseButton": "購入する",
+            "purchasePurchased": "購入済み",
+            "purchaseNotes": "• 買い切りです。自動更新はされません\n• 機種変更や再インストール時は「購入を復元」から復元できます\n• 返金はAppleの規定に従います",
+            "aboutVersion": "バージョン {version}",
+            "aboutWhatTitle": "どんなアプリか",
+            "aboutWhatBody": "サーモンランのバイトチームコンテストで使う、Wave ごとの指示を声で記録して、実戦と同じタイミングで読み上げるアプリです。記録した内容はこの端末の中に保存されます。",
+            "aboutFeaturesTitle": "主な機能",
+            "aboutFeaturesBody": "• Wave 1〜5 の指示を話すだけで文字にして記録\n• 記録した指示を、カウントダウンに合わせて Wave ごとに読み上げ\n• キケン度に合わせて、湧き方向が変わるタイミングをアナウンス\n• 立ち回りやオオモノの倒し方などの TIPS\n• 日本語・英語・韓国語・中国語（簡体字）に対応",
+            "aboutTechTitle": "技術スタック",
+            "aboutTechBody": "• SwiftUI\n• Speech（音声認識）\n• AVFoundation（音声読み上げ）\n• StoreKit 2\n• Google Mobile Ads SDK\n• App Tracking Transparency",
             "stopPlaybackTitle": "再生停止",
             "stopPlaybackMessage": "再生を停止しますか？\n停止すると最初からやり直しになります。",
             "stopPlayback": "停止する",
@@ -386,6 +432,26 @@ class AppStrings: ObservableObject {
             "languageSetting": "Language",
             "aboutApp": "About",
             "unofficialNotice": "※This is an unofficial app and is not affiliated with Nintendo Co., Ltd. in any way.",
+            "purchaseAdsHeader": "Ads currently shown",
+            "purchaseBannerAdTitle": "Banner ads",
+            "purchaseBannerAdDetail": "Shown at the bottom of each tab's screen",
+            "purchaseFullscreenAdTitle": "Full-screen ads",
+            "purchaseFullscreenAdDetail": "Shown at most once a day when you launch or return to the app (not shown during your first 3 launches)",
+            "purchaseAdsNote": "Purchasing removes all of these ads. All features, including voice recording and read-aloud, are available whether or not you purchase.",
+            "purchaseFeatureBanner": "Hide banner ads",
+            "purchaseFeatureFullscreen": "Hide full-screen ads",
+            "purchaseFeatureOneTime": "One-time purchase, no extra charges",
+            "purchaseLoading": "Loading",
+            "purchaseButton": "Purchase",
+            "purchasePurchased": "Purchased",
+            "purchaseNotes": "• This is a one-time purchase and does not renew\n• After changing devices or reinstalling, use \"Restore Purchases\"\n• Refunds follow Apple's policies",
+            "aboutVersion": "Version {version}",
+            "aboutWhatTitle": "What this app does",
+            "aboutWhatBody": "Record your per-Wave callouts for the Big Run Contest by voice, and have them read aloud with the same timing as a real match. Your records are stored only on this device.",
+            "aboutFeaturesTitle": "Key features",
+            "aboutFeaturesBody": "• Speak your Wave 1–5 callouts and save them as text\n• Read your callouts aloud Wave by Wave, in sync with the countdown\n• Announce when the spawn direction changes, based on the Hazard Level\n• TIPS on positioning and taking down Boss Salmonids\n• Japanese, English, Korean, and Simplified Chinese",
+            "aboutTechTitle": "Tech stack",
+            "aboutTechBody": "• SwiftUI\n• Speech (speech recognition)\n• AVFoundation (text-to-speech)\n• StoreKit 2\n• Google Mobile Ads SDK\n• App Tracking Transparency",
             "stopPlaybackTitle": "Stop Playback",
             "stopPlaybackMessage": "Stop playback?\nYou'll need to start over.",
             "stopPlayback": "Stop",
@@ -465,6 +531,26 @@ class AppStrings: ObservableObject {
             "languageSetting": "언어",
             "aboutApp": "정보",
             "unofficialNotice": "※본 앱은 비공식 앱이며, 닌텐도 주식회사와는 일절 관계가 없습니다.",
+            "purchaseAdsHeader": "현재 표시되는 광고",
+            "purchaseBannerAdTitle": "배너 광고",
+            "purchaseBannerAdDetail": "각 탭 화면 하단에 표시됩니다",
+            "purchaseFullscreenAdTitle": "전체 화면 광고",
+            "purchaseFullscreenAdDetail": "앱을 실행하거나 앱으로 돌아올 때 하루 최대 1회 표시됩니다 (설치 후 3번째 실행까지는 표시되지 않습니다)",
+            "purchaseAdsNote": "구매하면 이 광고가 모두 표시되지 않습니다. 음성 기록・읽기 등 모든 기능은 구매 여부와 관계없이 이용할 수 있습니다.",
+            "purchaseFeatureBanner": "배너 광고 숨기기",
+            "purchaseFeatureFullscreen": "전체 화면 광고 숨기기",
+            "purchaseFeatureOneTime": "1회 구매・추가 결제 없음",
+            "purchaseLoading": "불러오는 중",
+            "purchaseButton": "구매하기",
+            "purchasePurchased": "구매 완료",
+            "purchaseNotes": "• 1회 구매이며 자동 갱신되지 않습니다\n• 기기 변경이나 재설치 시 '구매 복원'으로 복원할 수 있습니다\n• 환불은 Apple의 규정을 따릅니다",
+            "aboutVersion": "버전 {version}",
+            "aboutWhatTitle": "어떤 앱인가요",
+            "aboutWhatBody": "빅런 콘테스트에서 쓰는 Wave별 지시를 음성으로 기록하고, 실전과 같은 타이밍에 읽어 주는 앱입니다. 기록한 내용은 이 기기 안에만 저장됩니다.",
+            "aboutFeaturesTitle": "주요 기능",
+            "aboutFeaturesBody": "• Wave 1~5의 지시를 말하기만 하면 텍스트로 기록\n• 기록한 지시를 카운트다운에 맞춰 Wave별로 읽기\n• 위험도에 맞춰 스폰 방향이 바뀌는 타이밍을 안내\n• 움직임과 거물 연어 처치법 등의 TIPS\n• 일본어・영어・한국어・중국어(간체) 지원",
+            "aboutTechTitle": "기술 스택",
+            "aboutTechBody": "• SwiftUI\n• Speech (음성 인식)\n• AVFoundation (음성 읽기)\n• StoreKit 2\n• Google Mobile Ads SDK\n• App Tracking Transparency",
             "stopPlaybackTitle": "재생 중지",
             "stopPlaybackMessage": "재생을 중지하시겠습니까?\n처음부터 다시 시작해야 합니다.",
             "stopPlayback": "중지",
@@ -544,6 +630,26 @@ class AppStrings: ObservableObject {
             "languageSetting": "语言",
             "aboutApp": "关于",
             "unofficialNotice": "※本应用为非官方应用，与任天堂株式会社无任何关系。",
+            "purchaseAdsHeader": "当前显示的广告",
+            "purchaseBannerAdTitle": "横幅广告",
+            "purchaseBannerAdDetail": "显示在各标签页画面的底部",
+            "purchaseFullscreenAdTitle": "全屏广告",
+            "purchaseFullscreenAdDetail": "在启动应用或返回应用时显示，每天最多1次（安装后前3次启动不显示）",
+            "purchaseAdsNote": "购买后，这些广告将全部不再显示。语音记录、朗读等所有功能，无论是否购买均可使用。",
+            "purchaseFeatureBanner": "隐藏横幅广告",
+            "purchaseFeatureFullscreen": "隐藏全屏广告",
+            "purchaseFeatureOneTime": "一次性购买・无额外费用",
+            "purchaseLoading": "加载中",
+            "purchaseButton": "购买",
+            "purchasePurchased": "已购买",
+            "purchaseNotes": "• 一次性购买，不会自动续订\n• 更换设备或重新安装后，可通过“恢复购买”恢复\n• 退款遵循 Apple 的规定",
+            "aboutVersion": "版本 {version}",
+            "aboutWhatTitle": "这是什么应用",
+            "aboutWhatBody": "用语音记录大型鲑鱼跑竞赛中每个 Wave 的指示，并按与实战相同的时机朗读出来。记录的内容仅保存在本设备中。",
+            "aboutFeaturesTitle": "主要功能",
+            "aboutFeaturesBody": "• 说出 Wave 1~5 的指示即可转为文字记录\n• 按倒计时逐个 Wave 朗读记录的指示\n• 根据危险等级播报刷新方向变化的时机\n• 站位与头目鲑鱼打法等 TIPS\n• 支持日语、英语、韩语、简体中文",
+            "aboutTechTitle": "技术栈",
+            "aboutTechBody": "• SwiftUI\n• Speech（语音识别）\n• AVFoundation（语音朗读）\n• StoreKit 2\n• Google Mobile Ads SDK\n• App Tracking Transparency",
             "stopPlaybackTitle": "停止播放",
             "stopPlaybackMessage": "停止播放？\n需要从头开始。",
             "stopPlayback": "停止",

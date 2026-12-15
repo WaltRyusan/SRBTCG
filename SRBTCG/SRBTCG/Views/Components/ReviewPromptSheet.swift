@@ -38,7 +38,7 @@ struct ReviewPromptSheet: View {
                     .font(.system(size: 15))
                     .foregroundColor(AppColors.textSecondary)
 
-                Text("サモランガイドは役に立っていますか？")
+                Text("このアプリを気に入っていただけましたか？")
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundColor(AppColors.textPrimary)
             }

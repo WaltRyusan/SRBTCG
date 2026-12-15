@@ -34,10 +34,6 @@ struct SettingsView: View {
             ?? "サモランガイド"
     }
 
-    private var appVersion: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "-"
-    }
-
     /// 購入済みの項目にはチェックを出す
     private func isPurchased(_ ids: [String]) -> Bool {
         ids.contains { purchaseManager.purchasedProducts.contains($0) }
@@ -60,14 +56,14 @@ struct SettingsView: View {
                             showPurchaseView = true
                         } label: {
                             MenuRow(
-                                icon: "xmark.square.fill",
+                                icon: "crown.fill",
                                 title: appStrings.purchaseAdFree,
-                                color: AppColors.golden,
-                                subtitle: "バナーと全画面広告を消す",
+                                color: .yellow,
                                 isChecked: isPurchased([
                                     PurchaseManager.productAdFree,
                                     PurchaseManager.productPremiumBundle
-                                ])
+                                ]),
+                                rowBackground: Color.yellow.opacity(0.1)
                             )
                         }
                         .buttonStyle(.plain)
@@ -76,7 +72,7 @@ struct SettingsView: View {
                             MenuRow(
                                 icon: "arrow.clockwise",
                                 title: appStrings.purchaseRestore,
-                                color: AppColors.accent,
+                                color: .green,
                                 // 復元はAppStoreとの通信を待つ。
                                 // 何も出ないと固まったように見えていた。
                                 isLoading: purchaseManager.isLoading
@@ -129,8 +125,7 @@ struct SettingsView: View {
                             MenuRow(
                                 icon: "bubble.left.and.text.bubble.right.fill",
                                 title: "ご意見・ご要望",
-                                color: .green,
-                                subtitle: "バグ報告・機能要望はこちら"
+                                color: .green
                             )
                         }
                         .buttonStyle(.plain)
@@ -140,9 +135,8 @@ struct SettingsView: View {
                         ShareLink(item: SupportLinks.shareMessage) {
                             MenuRow(
                                 icon: "square.and.arrow.up.fill",
-                                title: "このアプリを紹介する",
-                                color: .orange,
-                                subtitle: "友達に教える"
+                                title: "このアプリを共有する",
+                                color: .orange
                             )
                         }
                         .buttonStyle(.plain)
@@ -165,7 +159,7 @@ struct SettingsView: View {
                         Button {
                             showAbout = true
                         } label: {
-                            MenuRow(icon: "app.fill", title: appStrings.aboutApp, color: .purple)
+                            MenuRow(icon: "info.circle.fill", title: appStrings.aboutApp, color: .purple)
                         }
                         .buttonStyle(.plain)
 
@@ -182,19 +176,15 @@ struct SettingsView: View {
                         }
                     }
 
-                    // バージョン。画面下に固定すると最後の行と重なるので、一覧の末尾に置いてスクロールで見せる
-                    // その下に非公式アプリである旨の注記を出す（文言が長い言語でも折り返して崩れないようにする）
-                    VStack(spacing: 8) {
-                        Text("v\(appVersion)")
-                            .font(.system(size: 15))
-                        Text(appStrings.unofficialNotice)
-                            .font(.system(size: 12))
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .foregroundColor(AppColors.textSecondary)
-                    .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
+                    // 一覧の末尾に、非公式アプリである旨の注記を出す（文言が長い言語でも折り返して崩れないようにする）
+                    // バージョンは「アプリについて」に集約したので、ここには出さない
+                    Text(appStrings.unofficialNotice)
+                        .font(.system(size: 12))
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .foregroundColor(AppColors.textSecondary)
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
                 }
                 .scrollContentBackground(.hidden)
             }
@@ -317,25 +307,66 @@ struct PurchaseView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appStrings: AppStrings
     @EnvironmentObject var purchaseManager: PurchaseManager
-    
+
+    /// 購入処理の待ち。ボタンにインジケータを出す
+    @State private var isPurchasing = false
+
+    /// v1 で売る唯一の商品（広告除去）。取得できるまでは nil
+    private var removeAdsProduct: Product? {
+        purchaseManager.products.first { $0.id == PurchaseManager.productAdFree }
+    }
+
+    /// 購入済みか（メニューのチェックと同じ判定。バンドルも含む）
+    private var isAdFreePurchased: Bool {
+        [PurchaseManager.productAdFree, PurchaseManager.productPremiumBundle]
+            .contains { purchaseManager.purchasedProducts.contains($0) }
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
-                AppColors.background
+                // 他の画面と同じ背景にする
+                AnimatedGradientBackground()
+
+                LiquidShapeView()
                     .ignoresSafeArea()
-                
+                    .opacity(0.3)
+
                 ScrollView {
-                    VStack(spacing: 20) {
-                        // 各商品
-                        ForEach(purchaseManager.products, id: \.id) { product in
-                            PurchaseCard(product: product)
+                    VStack(spacing: 24) {
+                        crownHeader
+                        adDescription
+                        purchaseCard
+
+                        // リストア（App Store審査で必須）
+                        Button {
+                            Task { _ = await purchaseManager.restorePurchases() }
+                        } label: {
+                            Text(appStrings.purchaseRestore)
+                                .font(.subheadline)
+                                .foregroundColor(AppColors.textSecondary)
+                                .underline()
                         }
+                        .disabled(purchaseManager.isLoading)
+                        .padding(.top, 8)
+
+                        // 注意事項
+                        Text(appStrings.purchaseNotes)
+                            .font(.caption)
+                            .foregroundColor(AppColors.textSecondary.opacity(0.8))
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.horizontal)
+
+                        Spacer(minLength: 40)
                     }
                     .padding()
                 }
             }
-            .navigationTitle(appStrings.purchaseTitle)
+            .navigationTitle(appStrings.purchaseAdFree)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(AppColors.surface.opacity(0.9), for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     // 文字よりアイコンの方が、どの言語でも同じ幅で収まる
@@ -352,54 +383,76 @@ struct PurchaseView: View {
             await purchaseManager.loadProducts()
         }
     }
-}
 
-struct PurchaseCard: View {
-    let product: Product
-    @EnvironmentObject var purchaseManager: PurchaseManager
-    @State private var isPurchasing = false
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(product.displayName)
-                    .font(.headline)
-                    .foregroundColor(AppColors.textPrimary)
-                
-                Spacer()
-                
-                Text(product.displayPrice)
-                    .font(.title3)
-                    .fontWeight(.bold)
-                    .foregroundColor(AppColors.golden)
-            }
-            
-            Text(product.description)
-                .font(.caption)
-                .foregroundColor(AppColors.textSecondary)
-            
-            Button(action: purchase) {
-                if isPurchasing {
-                    ProgressView()
-                        .progressViewStyle(CircularProgressViewStyle(tint: AppColors.buttonText))
-                } else {
-                    Text("購入")
-                        .fontWeight(.semibold)
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 44)
-            .background(AppColors.buttonPrimary)
-            .foregroundColor(AppColors.buttonText)
-            .cornerRadius(8)
-            .disabled(isPurchasing)
-        }
-        .padding()
-        .background(AppColors.surface)
-        .cornerRadius(12)
+    /// 王冠アイコン（グラデーションは全アプリ共通）
+    private var crownHeader: some View {
+        Image(systemName: "crown.fill")
+            .font(.system(size: 60))
+            .foregroundStyle(
+                LinearGradient(
+                    colors: [.yellow.opacity(0.9), .orange.opacity(0.7)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+            .shadow(color: .yellow.opacity(0.4), radius: 12)
+            .padding(.top, 20)
     }
-    
+
+    /// 今どんな広告が出ているかの説明（AdManager の実際の出し方に合わせる）
+    private var adDescription: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(appStrings.purchaseAdsHeader)
+                .font(.headline)
+                .foregroundColor(AppColors.textPrimary)
+
+            AdDescriptionRow(
+                icon: "rectangle.bottomthird.inset.filled",
+                title: appStrings.purchaseBannerAdTitle,
+                detail: appStrings.purchaseBannerAdDetail
+            )
+
+            AdDescriptionRow(
+                icon: "rectangle.inset.filled",
+                title: appStrings.purchaseFullscreenAdTitle,
+                detail: appStrings.purchaseFullscreenAdDetail
+            )
+
+            Text(appStrings.purchaseAdsNote)
+                .font(.footnote)
+                .foregroundColor(AppColors.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(
+            RoundedRectangle(cornerRadius: 12)
+                .fill(Color.black.opacity(0.3))
+        )
+    }
+
+    /// 買い切りの購入カード
+    /// 価格は StoreKit が返す表示用文字列を使う（ストアフロントごとに通貨が変わるため）
+    private var purchaseCard: some View {
+        PurchaseCard(
+            title: appStrings.purchaseAdFree,
+            price: removeAdsProduct?.displayPrice ?? appStrings.purchaseLoading,
+            features: [
+                appStrings.purchaseFeatureBanner,
+                appStrings.purchaseFeatureFullscreen,
+                appStrings.purchaseFeatureOneTime
+            ],
+            buttonTitle: appStrings.purchaseButton,
+            purchasedTitle: appStrings.purchasePurchased,
+            isPurchased: isAdFreePurchased,
+            isUnavailable: removeAdsProduct == nil,
+            isPurchasing: isPurchasing,
+            action: purchase
+        )
+    }
+
     private func purchase() {
+        guard let product = removeAdsProduct else { return }
         isPurchasing = true
         Task {
             _ = await purchaseManager.purchase(product.id)
@@ -409,9 +462,130 @@ struct PurchaseCard: View {
     }
 }
 
+/// 現在表示される広告の説明1行
+struct AdDescriptionRow: View {
+    let icon: String
+    let title: String
+    let detail: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: icon)
+                .font(.body)
+                .foregroundColor(AppColors.primary)
+                .frame(width: 24)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .foregroundColor(AppColors.textPrimary)
+
+                Text(detail)
+                    .font(.caption)
+                    .foregroundColor(AppColors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+/// 購入カード（商品名・価格・できること・購入ボタン）
+struct PurchaseCard: View {
+    let title: String
+    /// 価格。商品の取得前は「読み込み中」が入る
+    let price: String
+    let features: [String]
+    let buttonTitle: String
+    let purchasedTitle: String
+    let isPurchased: Bool
+    /// 商品をまだ取得できていない（押せないようにする）
+    let isUnavailable: Bool
+    let isPurchasing: Bool
+    let action: () -> Void
+
+    private var isEnabled: Bool { !isPurchased && !isUnavailable && !isPurchasing }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // 商品名と価格。長い言語でも折り返して崩れないようにする
+            HStack(alignment: .firstTextBaseline) {
+                Text(title)
+                    .font(.headline)
+                    .foregroundColor(AppColors.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Spacer()
+
+                Text(price)
+                    .font(isUnavailable ? .subheadline : .title3)
+                    .fontWeight(.bold)
+                    .foregroundColor(isUnavailable ? AppColors.textSecondary : AppColors.golden)
+            }
+
+            // できること
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(features, id: \.self) { feature in
+                    HStack(spacing: 8) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.caption)
+                            .foregroundColor(AppColors.accent)
+
+                        Text(feature)
+                            .font(.subheadline)
+                            .foregroundColor(AppColors.textPrimary.opacity(0.9))
+                    }
+                }
+            }
+
+            // 購入ボタン
+            Button(action: action) {
+                Group {
+                    if isPurchasing {
+                        ProgressView()
+                            .progressViewStyle(CircularProgressViewStyle(tint: AppColors.buttonText))
+                    } else {
+                        Text(isPurchased ? purchasedTitle : buttonTitle)
+                            .fontWeight(.semibold)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .frame(height: 44)
+                .foregroundColor(isEnabled ? AppColors.buttonText : AppColors.textSecondary)
+                .background(
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(isEnabled ? AppColors.buttonPrimary : Color.gray.opacity(0.3))
+                )
+            }
+            .disabled(!isEnabled)
+        }
+        .padding()
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(AppColors.surface.opacity(0.85))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16)
+                        .stroke(AppColors.golden.opacity(0.3), lineWidth: 2)
+                )
+        )
+    }
+}
+
 struct AboutView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var appStrings: AppStrings
+
+    /// アプリの表示名（Info.plistから取る）
+    private var appDisplayName: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+            ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String
+            ?? ""
+    }
+
+    /// バージョン（直書きせず Info.plist から取る）
+    private var appVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "-"
+    }
 
     var body: some View {
         NavigationStack {
@@ -423,26 +597,43 @@ struct AboutView: View {
                     .ignoresSafeArea()
                     .opacity(0.3)
 
-                // アイコン画像は置かない。
-                // Assets に icon_image.png が imageset ではなく
-                // ただのファイルとして入っており、読み込めていなかった。
-                //
-                // バージョンとリンク類もここには出さない。
-                // 呼び出し元のメニューに同じものが並んでいて重複するため。
                 ScrollView {
-                    VStack(spacing: 20) {
-                        Text("バイトチームコンテスト")
-                            .font(.title)
-                            .fontWeight(.bold)
-                            .foregroundColor(AppColors.textPrimary)
+                    VStack(spacing: 24) {
+                        // ホーム画面と同じアイコン（AppIcon はコードから読めないので複製した AboutIcon を使う）
+                        VStack(spacing: 12) {
+                            Image("AboutIcon")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 100, height: 100)
+                                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                                .shadow(color: AppColors.primary.opacity(0.4), radius: 16)
 
-                        Text("サーモンランのバイトチームコンテストをサポートするアプリです。Wave管理、音声認識、タイミングガイドなどの機能を提供します。")
-                            .font(.body)
-                            .foregroundColor(AppColors.textPrimary)
-                            .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+                            Text(appDisplayName)
+                                .font(.title)
+                                .fontWeight(.bold)
+                                .foregroundColor(AppColors.textPrimary)
+                                .multilineTextAlignment(.center)
+
+                            Text(appStrings.aboutVersion(appVersion))
+                                .font(.subheadline)
+                                .foregroundColor(AppColors.textSecondary)
+                        }
+                        .padding(.top, 20)
+
+                        infoCard(icon: "info.circle.fill",
+                                 title: appStrings.aboutWhatTitle,
+                                 description: appStrings.aboutWhatBody)
+
+                        infoCard(icon: "star.fill",
+                                 title: appStrings.aboutFeaturesTitle,
+                                 description: appStrings.aboutFeaturesBody)
+
+                        infoCard(icon: "cpu.fill",
+                                 title: appStrings.aboutTechTitle,
+                                 description: appStrings.aboutTechBody)
+
+                        Spacer(minLength: 40)
                     }
-                    .padding(.top, 40)
                     .padding()
                 }
             }
@@ -461,6 +652,39 @@ struct AboutView: View {
                 }
             }
         }
+    }
+
+    /// テーマ色のカード
+    private func infoCard(icon: String, title: String, description: String) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: [AppColors.primary, AppColors.golden],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+
+                Text(title)
+                    .font(.headline)
+                    .foregroundColor(AppColors.textPrimary)
+            }
+
+            Text(description)
+                .font(.subheadline)
+                .foregroundColor(AppColors.textPrimary.opacity(0.85))
+                .lineSpacing(4)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Color.black.opacity(0.3))
+        )
     }
 }
 

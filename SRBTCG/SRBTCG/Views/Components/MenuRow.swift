@@ -20,6 +20,8 @@ struct MenuRow: View {
     var isChecked: Bool = false
     /// 通信待ちなど。右端にインジケータを出す
     var isLoading: Bool = false
+    /// 行の背景。購入の行だけ黄色にして目立たせる
+    var rowBackground: Color = Color.black.opacity(0.3)
 
     var body: some View {
         HStack(spacing: 16) {
@@ -61,7 +63,7 @@ struct MenuRow: View {
         }
         .padding(.vertical, 4)
         // 背景を敷かないと、下のグラデーションに文字が溶けて読みにくい
-        .listRowBackground(Color.black.opacity(0.3))
+        .listRowBackground(rowBackground)
     }
 }
 
