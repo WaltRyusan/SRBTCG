@@ -51,9 +51,9 @@ targets:
         product: GoogleMobileAds
     settings:
       base:
-        # iPhone のみ。iPad 対応は v2 で検討する
+        # v2 で iPad に対応する。iPad は全方向、iPhone は縦だけ（向きは Info.plist で指定）
         # xcodegen に deviceFamily というキーは無く、ここでしか指定できない。
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         PRODUCT_BUNDLE_IDENTIFIER: com.ryusan.SRBTCG
         PRODUCT_NAME: SRBTCG
         INFOPLIST_FILE: Info.plist
