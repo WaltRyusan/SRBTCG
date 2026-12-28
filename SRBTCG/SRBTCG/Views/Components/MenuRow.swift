@@ -21,17 +21,20 @@ struct MenuRow: View {
     /// 通信待ちなど。右端にインジケータを出す
     var isLoading: Bool = false
 
+    /// アイコンの色（左のアイコンと、右端のチェックで同じものを使う）
+    private var iconGradient: LinearGradient {
+        LinearGradient(
+            colors: [color.opacity(0.9), color.opacity(0.6)],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+    }
+
     var body: some View {
         HStack(spacing: 16) {
             Image(systemName: icon)
                 .font(.title2)
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [color.opacity(0.9), color.opacity(0.6)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
+                .foregroundStyle(iconGradient)
                 .frame(width: 30)
 
             VStack(alignment: .leading, spacing: 2) {
@@ -51,8 +54,9 @@ struct MenuRow: View {
             if isLoading {
                 ProgressView()
             } else if isChecked {
+                // 購入済みのチェックは、同じ行の王冠（左のアイコン）と同じ色にする
                 Image(systemName: "checkmark.circle.fill")
-                    .foregroundColor(AppColors.accent)
+                    .foregroundStyle(iconGradient)
             } else {
                 Image(systemName: "chevron.right")
                     .font(.caption)
