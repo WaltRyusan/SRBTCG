@@ -249,12 +249,6 @@
 			<string>3qcr597p9d.skadnetwork</string>
 		</dict>
 	</array>
-	<key>SKProductIdentifiers</key>
-	<array>
-		<string>stt_export</string>
-		<string>ad_free</string>
-		<string>premium_bundle</string>
-	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
