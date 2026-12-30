@@ -366,10 +366,11 @@ struct PurchaseView: View {
             }
             .navigationTitle(appStrings.purchaseAdFree)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(AppColors.surface.opacity(0.9), for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            // タイトルの後ろに帯を出さない（ほかのアプリの購入画面とそろえる。2026-12-30 ユーザー決定）
+            .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
+                // 丸いガラスの背景を付けず、× だけにする（2026-12-30 ユーザー決定）
+                plainToolbarItem(placement: .navigationBarTrailing) {
                     // 文字よりアイコンの方が、どの言語でも同じ幅で収まる
                     Button {
                         dismiss()
@@ -377,6 +378,7 @@ struct PurchaseView: View {
                         Image(systemName: "xmark")
                             .foregroundColor(AppColors.primary)
                     }
+                    .buttonStyle(.plain)
                 }
             }
         }
@@ -473,7 +475,8 @@ struct AdDescriptionRow: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
                 .font(.body)
-                .foregroundColor(AppColors.primary)
+                // 広告の種類のアイコンは灰色にする（ほかのアプリとそろえる。2026-12-30 ユーザー決定）
+                .foregroundColor(AppColors.textSecondary)
                 .frame(width: 24)
 
             VStack(alignment: .leading, spacing: 2) {
@@ -521,7 +524,8 @@ struct PurchaseCard: View {
                 Text(price)
                     .font(isUnavailable ? .subheadline : .title3)
                     .fontWeight(.bold)
-                    .foregroundColor(isUnavailable ? AppColors.textSecondary : AppColors.golden)
+                    // 値段は白にする（ほかのアプリとそろえる。2026-12-30 ユーザー決定）
+                    .foregroundColor(isUnavailable ? AppColors.textSecondary : AppColors.textPrimary)
             }
 
             // できること
