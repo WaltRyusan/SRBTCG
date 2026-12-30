@@ -377,7 +377,7 @@ struct PurchaseView: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .foregroundColor(AppColors.primary)
+                            .foregroundColor(.white)
                     }
                     .buttonStyle(.plain)
                 }
