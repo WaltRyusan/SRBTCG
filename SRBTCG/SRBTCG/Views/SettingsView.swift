@@ -530,7 +530,8 @@ struct PurchaseCard: View {
                     HStack(spacing: 8) {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.caption)
-                            .foregroundColor(AppColors.accent)
+                            // メニューの王冠・購入済みのチェックと同じ黄色にする
+                            .foregroundColor(.yellow)
 
                         Text(feature)
                             .font(.subheadline)
