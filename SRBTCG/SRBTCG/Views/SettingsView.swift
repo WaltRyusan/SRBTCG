@@ -355,7 +355,8 @@ struct PurchaseView: View {
                         Text(appStrings.purchaseNotes)
                             .font(.caption)
                             .foregroundColor(AppColors.textSecondary.opacity(0.8))
-                            .multilineTextAlignment(.center)
+                            // 注意書きは左寄せにする（全アプリ共通。2026-12-30 ユーザー決定）
+                            .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal)
 
