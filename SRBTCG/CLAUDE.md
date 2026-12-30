@@ -17,7 +17,7 @@ Wave管理とSTT（Speech to Text）機能を搭載。
 
 ### 技術スタック
 - **UI**: SwiftUI
-- **最小OS**: iOS 17.0
+- **最小OS**: iOS 18.0
 - **アーキテクチャ**: MVVM
 - **状態管理**: @Observable マクロ
 - **音声認識**: Speech Framework (STT)
