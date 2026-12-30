@@ -349,26 +349,7 @@ struct PurchaseView: View {
                         adDescription
                         purchaseCard
 
-                        // リストア（App Store審査で必須）
-                        Button {
-                            Task { _ = await purchaseManager.restorePurchases() }
-                        } label: {
-                            Text(appStrings.purchaseRestore)
-                                .font(.subheadline)
-                                .foregroundColor(AppColors.textSecondary)
-                                .underline()
-                        }
-                        .disabled(purchaseManager.isLoading)
-                        .padding(.top, 8)
-
-                        // 注意事項
-                        Text(appStrings.purchaseNotes)
-                            .font(.caption)
-                            .foregroundColor(AppColors.textSecondary.opacity(0.8))
-                            // 注意書きは左寄せにする（全アプリ共通。2026-12-30 ユーザー決定）
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.horizontal)
+                        restoreAndNotes
 
                         Spacer(minLength: 40)
                     }
@@ -475,6 +456,36 @@ struct PurchaseView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(AppColors.cardBackground, in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    /// 「購入を復元」と注意書き。
+    /// 後ろの色が動くので、カードと同じ暗い板に載せて、明るい色が来ても読めるようにする
+    /// （2026-12-31 ユーザー決定）
+    private var restoreAndNotes: some View {
+        VStack(spacing: 24) {
+            // リストア（App Store審査で必須）
+            Button {
+                Task { _ = await purchaseManager.restorePurchases() }
+            } label: {
+                Text(appStrings.purchaseRestore)
+                    .font(.subheadline)
+                    .foregroundColor(AppColors.textSecondary)
+                    .underline()
+            }
+            .disabled(purchaseManager.isLoading)
+
+            // 注意事項
+            Text(appStrings.purchaseNotes)
+                .font(.caption)
+                .foregroundColor(AppColors.textSecondary.opacity(0.8))
+                // 注意書きは左寄せにする（全アプリ共通。2026-12-30 ユーザー決定）
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity)
+        // 内側の余白と角丸は「現在表示される広告」の板に合わせる
         .padding(16)
         .background(AppColors.cardBackground, in: RoundedRectangle(cornerRadius: 12))
     }
