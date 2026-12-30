@@ -311,6 +311,16 @@ struct PurchaseView: View {
 
     /// 購入処理の待ち。ボタンにインジケータを出す
     @State private var isPurchasing = false
+    /// タイトルを出すか。下へ動かすと、カードの見出しがタイトルのすぐ下に来て
+    /// 同じ文字が2つ並ぶので、下へ動かしている間はタイトルを隠す。
+    /// いちばん上にいるときと、途中でも上向きに少し戻したときは出す（2026-12-30 ユーザー決定）
+    @State private var isTitleVisible = true
+    /// 向きを判定する基準の位置。タイトルが出ている間はいちばん上まで戻った位置、
+    /// 隠れている間はいちばん下まで進んだ位置を覚えておき、そこからの移動量で切り替える
+    @State private var titleAnchorOffset: CGFloat = 0
+    /// タイトルの出し入れに必要な移動量。
+    /// 0 だと、指を置いただけのわずかな揺れでタイトルが点滅する
+    private static let titleToggleDistance: CGFloat = 8
 
     /// v1 で売る唯一の商品（広告除去）。取得できるまでは nil
     private var removeAdsProduct: Product? {
@@ -364,8 +374,20 @@ struct PurchaseView: View {
                     }
                     .padding()
                 }
+                // 動かした量を、いちばん上を 0 とした値で受け取る。
+                // contentOffset はバーの分だけ負の値から始まるので、contentInsets.top を足して 0 始まりにする。
+                // 上端・下端で引っ張って跳ね返る分は範囲外の値になるので、端の値に丸めて向きの判定から除く
+                .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                    let offset = geometry.contentOffset.y + geometry.contentInsets.top
+                    // containerSize はバーなどの分（contentInsets）を除いた高さなので、差がそのまま下端の位置になる
+                    let maxOffset = geometry.contentSize.height - geometry.containerSize.height
+                    return min(max(offset, 0), max(maxOffset, 0))
+                } action: { _, offset in
+                    updateTitleVisibility(offset: offset)
+                }
             }
-            .navigationTitle(appStrings.purchaseAdFree)
+            // 下へ動かしている間はタイトルを空にして隠す（× は残す）
+            .navigationTitle(isTitleVisible ? appStrings.purchaseAdFree : "")
             .navigationBarTitleDisplayMode(.inline)
             // タイトルの後ろに帯を出さない（ほかのアプリの購入画面とそろえる。2026-12-30 ユーザー決定）
             .toolbarBackground(.hidden, for: .navigationBar)
@@ -386,6 +408,31 @@ struct PurchaseView: View {
         .task {
             await purchaseManager.loadProducts()
         }
+    }
+
+    // MARK: - タイトルの出し入れ
+
+    /// 動かした向きを見て、タイトルを出すか隠すかを決める。
+    /// - Parameter offset: いちばん上を 0 とした位置（範囲外は端に丸めてある）
+    private func updateTitleVisibility(offset: CGFloat) {
+        let shouldShow: Bool
+        if offset <= 0 {
+            // いちばん上では必ず出す
+            shouldShow = true
+        } else if isTitleVisible {
+            // 出ている間は、いちばん上まで戻った位置を基準にして、そこから下へ動いたら隠す
+            titleAnchorOffset = min(titleAnchorOffset, offset)
+            shouldShow = offset - titleAnchorOffset < Self.titleToggleDistance
+        } else {
+            // 隠れている間は、いちばん下まで進んだ位置を基準にして、そこから上へ戻ったら出す
+            titleAnchorOffset = max(titleAnchorOffset, offset)
+            shouldShow = titleAnchorOffset - offset >= Self.titleToggleDistance
+        }
+
+        guard shouldShow != isTitleVisible else { return }
+        // 切り替えた位置を、次の判定の基準にする
+        titleAnchorOffset = offset
+        withAnimation(.easeInOut(duration: 0.2)) { isTitleVisible = shouldShow }
     }
 
     /// 王冠アイコン（グラデーションは全アプリ共通）
