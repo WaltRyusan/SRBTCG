@@ -429,10 +429,7 @@ struct PurchaseView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color.black.opacity(0.3))
-        )
+        .background(AppColors.cardBackground, in: RoundedRectangle(cornerRadius: 12))
     }
 
     /// 買い切りの購入カード
@@ -569,7 +566,7 @@ struct PurchaseCard: View {
         .padding()
         .background(
             RoundedRectangle(cornerRadius: 16)
-                .fill(AppColors.surface.opacity(0.85))
+                .fill(AppColors.cardBackground)
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
                         .stroke(AppColors.golden.opacity(0.3), lineWidth: 2)

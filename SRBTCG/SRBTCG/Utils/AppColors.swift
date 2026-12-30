@@ -16,6 +16,8 @@ struct AppColors {
     static let background = Color(red: 0.102, green: 0.102, blue: 0.180) // #1A1A2E イカスミブラック
     static let surface = Color(red: 0.176, green: 0.278, blue: 0.224) // #2D4739 インクグリーン（濃）
     static let golden = Color(red: 1.0, green: 0.722, blue: 0) // #FFB800 金イクラゴールド
+    /// 購入画面のカードの背景。後ろの背景が透けて見える薄い白（ほかのアプリの購入画面とそろえる。2026-12-31 ユーザー決定）
+    static let cardBackground = Color.white.opacity(0.06)
     
     // テキスト
     static let textPrimary = Color.white
