@@ -343,6 +343,12 @@ struct PurchaseView: View {
                     .ignoresSafeArea()
                     .opacity(0.3)
 
+                // 購入画面だけ、背景全体に暗い幕を重ねる（背景の部品はほかの画面と共用なので、部品側は変えない）
+                AppColors.purchaseBackgroundDim
+                    .ignoresSafeArea()
+                    // 背景なのでタップ判定に載せない
+                    .allowsHitTesting(false)
+
                 ScrollView {
                     VStack(spacing: 24) {
                         crownHeader

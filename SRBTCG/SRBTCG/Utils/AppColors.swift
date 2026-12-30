@@ -19,6 +19,9 @@ struct AppColors {
     /// 購入画面のカードの背景。後ろの背景が透けて見える半透明の黒。
     /// 画面の背景は色が動くので、後ろが明るい瞬間でも白と灰色の文字が読めるように暗くする（2026-12-31 ユーザー決定）
     static let cardBackground = Color.black.opacity(0.4)
+    /// 購入画面のポップアップ全体にかける暗い幕。動く背景の上、中身の下に1枚重ねる。
+    /// カードだけでなくポップアップごと暗くして、色の動きはうっすら残す（2026-12-31 ユーザー決定）
+    static let purchaseBackgroundDim = Color.black.opacity(0.4)
     
     // テキスト
     static let textPrimary = Color.white
